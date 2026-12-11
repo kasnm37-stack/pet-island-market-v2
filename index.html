@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>寵物島市集</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Microsoft JhengHei",sans-serif;
+}
+
+body{
+  background:#f8f5ef;
+  color:#5e4733;
+}
+
+.header{
+  position:sticky;
+  top:0;
+  z-index:1000;
+  background:white;
+  padding:15px;
+  border-bottom:1px solid #eee;
+}
+
+.logo{
+  font-size:20px;
+  font-weight:bold;
+}
+
+.subtitle{
+  font-size:12px;
+  color:#999;
+}
+
+.stats{
+  position:sticky;
+  top:68px;
+  background:#fff;
+  display:flex;
+  justify-content:space-around;
+  padding:10px;
+  border-bottom:1px solid #eee;
+  z-index:999;
+}
+
+.stat{
+  text-align:center;
+}
+
+.hero{
+  margin:15px;
+  padding:25px;
+  border-radius:25px;
+
+  background:
+  linear-gradient(
+      rgba(255,255,255,0.65),
+      rgba(255,255,255,0.65)
+  ),
+  url('https://images.unsplash.com/photo-1518791841217-8f162f1e1131?q=80&w=1200');
+
+  background-size:cover;
+  background-position:center;
+}
+
+.hero h1{
+  font-size:34px;
+  margin-bottom:15px;
+}
+
+.hero p{
+  line-height:1.8;
+  margin-bottom:20px;
+}
+
+.btn{
+  background:#b88648;
+  color:white;
+  padding:12px 20px;
+  border:none;
+  border-radius:15px;
+  cursor:pointer;
+}
+
+.card{
+  background:white;
+  margin:15px;
+  padding:15px;
+  border-radius:16px;
+}
+
+.section-title{
+  font-size:18px;
+  margin-bottom:10px;
+  font-weight:bold;
+}
+
+.item{
+  padding:10px;
+  border-bottom:1px solid #eee;
+}
+
+.bottom-nav{
+  position:fixed;
+  bottom:0;
+  left:0;
+  width:100%;
+  background:white;
+  border-top:1px solid #ddd;
+  display:flex;
+  justify-content:space-around;
+  padding:10px 0;
+}
+
+.bottom-nav div{
+  text-align:center;
+  font-size:12px;
+}
+
+.welcome-modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.6);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+}
+
+.modal-box{
+  width:90%;
+  max-width:400px;
+  background:white;
+  border-radius:20px;
+  padding:25px;
+}
+
+.modal-box h2{
+  margin-bottom:15px;
+}
+
+.modal-box ul{
+  margin-left:20px;
+  line-height:2;
+}
+
+.close-btn{
+  width:100%;
+  margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="welcome-modal" id="welcome">
+  <div class="modal-box">
+      <h2>🌸 歡迎來到寵物島市集</h2>
+
+      <p>
+      交換、許願、分享與交友的平台。
+      </p>
+
+      <ul>
+          <li>🔄 發布交換需求</li>
+          <li>❤️ 建立許願清單</li>
+          <li>📸 分享收藏</li>
+          <li>💬 留言互動</li>
+          <li>🤝 尋找代購玩家</li>
+          <li>🗨️ 配對後開啟1對1聊天</li>
+      </ul>
+
+      <button class="btn close-btn" onclick="closeWelcome()">
+          開始逛逛
+      </button>
+  </div>
+</div>
+
+<header class="header">
+  <div class="logo">🐰 寵物島市集</div>
+  <div class="subtitle">PET ISLAND MARKET</div>
+</header>
+
+<section class="stats">
+  <div class="stat">
+      👁️<br>
+      <b>126</b>
+  </div>
+
+  <div class="stat">
+      👤<br>
+      <b>24</b>
+  </div>
+
+  <div class="stat">
+      🤝<br>
+      <b>8</b>
+  </div>
+</section>
+
+<section class="hero">
+  <h1>
+     讓每份喜歡，
+     都找到新的相遇。
+  </h1>
+
+  <p>
+     找尋心願商品、
+     發布交換文章、
+     分享收藏生活，
+     也能認識更多寵物島玩家。
+  </p>
+
+  <button class="btn">開始逛逛</button>
+</section>
+
+<div class="card">
+  <div class="section-title">🔥 今日熱門許願</div>
+
+  <div class="item">🐰 月兔耳飾</div>
+  <div class="item">🌸 櫻花翅膀</div>
+  <div class="item">⭐ 星空背景</div>
+</div>
+
+<div class="card">
+  <div class="section-title">🆕 最新交換</div>
+
+  <div class="item">
+      Joe 想交換櫻花家具套組
+  </div>
+
+  <div class="item">
+      Yuki 想交換兔兔背景
+  </div>
+
+  <div class="item">
+      Nana 尋找代購協助
+  </div>
+</div>
+
+<div style="height:80px;"></div>
+
+<nav class="bottom-nav">
+  <div>
+      🏠<br>
+      首頁
+  </div>
+
+  <div>
+      🔄<br>
+      交換
+  </div>
+
+  <div>
+      ❤️<br>
+      許願
+  </div>
+
+  <div>
+      📸<br>
+      曬夥
+  </div>
+
+  <div>
+      👤<br>
+      我的
+  </div>
+</nav>
+
+<script>
+function closeWelcome(){
+   document.getElementById('welcome').style.display='none';
+}
+</script>
+
+</body>
+</html>
